@@ -34,13 +34,13 @@ var seekTimeline = player.seekTimeline;
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "story_content/quiz-skin.css?v=20270101q1";
+  css.href = "story_content/quiz-skin.css?v=20270101q6";
   document.head.appendChild(css);
 
   function injectScript() {
     if (window.__safetyWalkQuizSkin) return;
     var script = document.createElement("script");
-    script.src = "story_content/quiz-skin.js?v=20270101q1";
+    script.src = "story_content/quiz-skin.js?v=20270101q6";
     (document.body || document.documentElement).appendChild(script);
   }
 

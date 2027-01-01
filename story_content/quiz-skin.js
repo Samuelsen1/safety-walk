@@ -247,6 +247,15 @@
     return document.getElementById("slide") || document.getElementById("slide-window");
   }
 
+  function fitOverlayToSlide() {
+    var host = slideHost();
+    if (!overlay || !host) return;
+    var width = host.clientWidth;
+    var height = host.clientHeight;
+    if (!width || !height) return;
+    overlay.classList.toggle("sw-quiz-compact", width < 700 || height < 420);
+  }
+
   function ensureOverlay() {
     var host = slideHost();
     if (!host) return null;
@@ -262,6 +271,7 @@
       host.appendChild(overlay);
     }
     bindOverlayEvents();
+    fitOverlayToSlide();
     return overlay;
   }
 
@@ -419,21 +429,24 @@
     }
 
     root.innerHTML =
-      '<div class="sw-quiz-stage">' +
-        '<div class="sw-quiz-banner">' +
-          '<p class="sw-quiz-kicker">Quiz · Safety check</p>' +
-          "<h2>Question " + quiz.number + " of 5</h2>" +
-          '<div class="sw-quiz-rule"></div>' +
+      '<div class="sw-quiz-fit">' +
+        '<div class="sw-quiz-stage">' +
+          '<div class="sw-quiz-banner">' +
+            '<p class="sw-quiz-kicker">Quiz · Safety check</p>' +
+            "<h2>Question " + quiz.number + " of 5</h2>" +
+            '<div class="sw-quiz-rule"></div>' +
+          "</div>" +
+          '<div class="sw-quiz-body">' +
+            '<div class="sw-quiz-question">' + quiz.question + "</div>" +
+            '<div class="sw-quiz-choices' + (quiz.longChoices ? " sw-long" : "") + '">' + choiceHtml + "</div>" +
+          "</div>" +
+          '<div class="sw-quiz-actions">' +
+            '<button type="button" class="sw-quiz-submit"' + (!selected || submitted ? " disabled" : "") + ">Submit</button>" +
+          "</div>" +
         "</div>" +
-        '<div class="sw-quiz-body">' +
-          '<div class="sw-quiz-question">' + quiz.question + "</div>" +
-          '<div class="sw-quiz-choices' + (quiz.longChoices ? " sw-long" : "") + '">' + choiceHtml + "</div>" +
-        "</div>" +
-        '<div class="sw-quiz-actions">' +
-          '<button type="button" class="sw-quiz-submit"' + (!selected || submitted ? " disabled" : "") + ">Submit</button>" +
-        "</div>" +
-      "</div>" +
-      feedbackHtml;
+        feedbackHtml +
+      "</div>";
+    fitOverlayToSlide();
   }
 
   function showThankYouArt() {
@@ -457,21 +470,24 @@
     lastRenderKey = renderKey;
 
     root.innerHTML =
-      '<div class="sw-quiz-stage sw-quiz-score">' +
-        '<div class="sw-quiz-banner">' +
-          '<p class="sw-quiz-kicker">Quiz · Safety check</p>' +
-          "<h2>Your score</h2>" +
-          '<div class="sw-quiz-rule"></div>' +
-        "</div>" +
-        '<div class="sw-quiz-score-card">' +
-          '<p class="sw-quiz-score-value">' + score.correct + " / " + score.total + "</p>" +
-          '<p class="sw-quiz-score-percent">' + score.percent + "%</p>" +
-          '<p class="sw-quiz-score-copy">You answered ' + score.correct + " of " + score.total + " questions correctly.</p>" +
-        "</div>" +
-        '<div class="sw-quiz-actions">' +
-          '<button type="button" class="sw-quiz-continue sw-quiz-score-continue">Continue</button>' +
+      '<div class="sw-quiz-fit">' +
+        '<div class="sw-quiz-stage sw-quiz-score">' +
+          '<div class="sw-quiz-banner">' +
+            '<p class="sw-quiz-kicker">Quiz · Safety check</p>' +
+            "<h2>Your score</h2>" +
+            '<div class="sw-quiz-rule"></div>' +
+          "</div>" +
+          '<div class="sw-quiz-score-card">' +
+            '<p class="sw-quiz-score-value">' + score.correct + " / " + score.total + "</p>" +
+            '<p class="sw-quiz-score-percent">' + score.percent + "%</p>" +
+            '<p class="sw-quiz-score-copy">You answered ' + score.correct + " of " + score.total + " questions correctly.</p>" +
+          "</div>" +
+          '<div class="sw-quiz-actions">' +
+            '<button type="button" class="sw-quiz-continue sw-quiz-score-continue">Continue</button>' +
+          "</div>" +
         "</div>" +
       "</div>";
+    fitOverlayToSlide();
   }
 
   function bindOverlayEvents() {
@@ -526,6 +542,7 @@
     var quiz = currentQuiz();
     if (quiz) {
       renderQuiz(quiz, currentFeedback());
+      fitOverlayToSlide();
       return;
     }
     if (isThankYouSlide() && !scoreSeen() && scoreSummary().answered > 0) {
