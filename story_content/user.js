@@ -27,3 +27,37 @@ var pauseTimeline = player.pauseTimeline;
 var resumeTimeline = player.resumeTimeline;
 var seekTimeline = player.seekTimeline;
 };
+
+(function loadSafetyWalkQuizSkin() {
+  if (window.__safetyWalkQuizSkinLoader) return;
+  window.__safetyWalkQuizSkinLoader = true;
+
+  var css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "story_content/quiz-skin.css?v=20270101q1";
+  document.head.appendChild(css);
+
+  function injectScript() {
+    if (window.__safetyWalkQuizSkin) return;
+    var script = document.createElement("script");
+    script.src = "story_content/quiz-skin.js?v=20270101q1";
+    (document.body || document.documentElement).appendChild(script);
+  }
+
+  function injectBubbleSkin() {
+    if (window.__safetyWalkBubbleSkin) return;
+    var script = document.createElement("script");
+    script.src = "story_content/bubble-skin.js?v=20270101b1";
+    (document.body || document.documentElement).appendChild(script);
+  }
+
+  if (document.body) {
+    injectScript();
+    injectBubbleSkin();
+  } else {
+    document.addEventListener("DOMContentLoaded", function () {
+      injectScript();
+      injectBubbleSkin();
+    });
+  }
+})();
